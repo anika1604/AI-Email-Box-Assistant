@@ -71,3 +71,38 @@ def update_draft(thread_id: str, draft_reply: str) -> Optional[EmailThread]:
     updated = thread.model_copy(update={"draft_reply": draft_reply})
     _store[thread_id] = updated
     return updated
+
+
+def update_ai_fields(
+    thread_id: str,
+    summary: str | None = None,
+    importance: str | None = None,
+    importance_reason: str | None = None,
+    tasks: list[dict] | None = None,
+    draft_reply: str | None = None,
+) -> Optional[EmailThread]:
+    """
+    Update all AI-generated fields on a thread at once.
+    Returns the updated thread, or None if not found.
+    """
+    _ensure_loaded()
+    thread = _store.get(thread_id)
+    if thread is None:
+        return None
+
+    updates: dict = {}
+    if summary is not None:
+        updates["summary"] = summary
+    if importance is not None:
+        updates["importance"] = importance
+    if importance_reason is not None:
+        updates["importance_reason"] = importance_reason
+    if tasks is not None:
+        from app.models import Task
+        updates["tasks"] = [Task(**t) for t in tasks]
+    if draft_reply is not None:
+        updates["draft_reply"] = draft_reply
+
+    updated = thread.model_copy(update=updates)
+    _store[thread_id] = updated
+    return updated

@@ -16,6 +16,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 from openai import OpenAI
 
+from pii_sanitizer import sanitize_thread, rehydrate_text
+
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
@@ -93,7 +95,8 @@ def extract_tasks(thread: dict) -> list[dict]:
         A list of dicts, each with "description" (str) and "deadline"
         (ISO date str or None).
     """
-    conversation = _flatten_thread(thread)
+    clean_thread, _ = sanitize_thread(thread)
+    conversation = _flatten_thread(clean_thread)
     client = _get_client()
 
     try:
@@ -166,13 +169,14 @@ def draft_reply(thread: dict) -> str:
     Returns:
         A string containing the suggested reply body.
     """
-    conversation = _flatten_thread(thread)
+    clean_thread, mapping = sanitize_thread(thread)
+    conversation = _flatten_thread(clean_thread)
 
     # Identify the most recent recipient for context
-    last_msg = thread["messages"][-1]
+    last_msg = clean_thread["messages"][-1]
     sender = last_msg["from"]
-    recipients = [p for p in thread["participants"] if p != sender]
-    reply_as = recipients[0] if recipients else thread["participants"][0]
+    recipients = [p for p in clean_thread["participants"] if p != sender]
+    reply_as = recipients[0] if recipients else clean_thread["participants"][0]
 
     client = _get_client()
 
@@ -191,7 +195,8 @@ def draft_reply(thread: dict) -> str:
             ],
             temperature=0.7,  # slightly creative for natural replies
         )
-        return response.choices[0].message.content.strip()
+        raw_reply = response.choices[0].message.content.strip()
+        return rehydrate_text(raw_reply, mapping)
 
     except Exception as exc:
         print(f"[draft_reply] Error: {exc}")

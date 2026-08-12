@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import "./App.css";
 
-import { getThreads, getThread } from "./api";
+import { getThreads, getThread, processThread, processAll } from "./api";
 
 /* =====================================================
    IMPORTANCE BADGE
@@ -55,6 +55,7 @@ function App() {
 
   const [loading, setLoading] = useState(true);
   const [loadingThread, setLoadingThread] = useState(false);
+  const [processingAI, setProcessingAI] = useState(false);
 
   const [error, setError] = useState("");
 
@@ -150,6 +151,33 @@ function App() {
   }, [threads, activeView, search]);
 
   /* =====================================================
+     RUN AI PROCESS ALL
+  ===================================================== */
+
+  async function handleProcessAll() {
+    try {
+      setProcessingAI(true);
+      setError("");
+
+      const updated = await processAll();
+      setThreads(updated);
+
+      if (selectedThread) {
+        const found = updated.find((t) => t.id === selectedThread.id);
+        if (found) {
+          setSelectedThread(found);
+          setDraft(found.draftReply || "");
+        }
+      }
+    } catch (err) {
+      console.error(err);
+      setError("Failed to run AI analysis on all threads.");
+    } finally {
+      setProcessingAI(false);
+    }
+  }
+
+  /* =====================================================
      SELECT THREAD
   ===================================================== */
 
@@ -159,7 +187,7 @@ function App() {
       setError("");
       setCopied(false);
 
-      const thread = await getThread(id);
+      let thread = await getThread(id);
 
       if (!thread) {
         setError("Thread not found.");
@@ -168,6 +196,23 @@ function App() {
 
       setSelectedThread(thread);
       setDraft(thread.draftReply || "");
+
+      // If thread has no summary, run AI processing automatically!
+      if (!thread.summary) {
+        setProcessingAI(true);
+        try {
+          const processed = await processThread(id);
+          setSelectedThread(processed);
+          setDraft(processed.draftReply || "");
+          setThreads((prev) =>
+            prev.map((t) => (t.id === id ? processed : t))
+          );
+        } catch (aiErr) {
+          console.error("AI processing error:", aiErr);
+        } finally {
+          setProcessingAI(false);
+        }
+      }
     } catch (err) {
       console.error(err);
       setError("Unable to open this thread.");
@@ -422,7 +467,30 @@ function App() {
 
           </div>
 
-          <div className="header-stats">
+          <div className="header-stats" style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+
+            <button
+              onClick={handleProcessAll}
+              disabled={processingAI}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '8px 16px',
+                borderRadius: '8px',
+                background: processingAI ? '#475569' : 'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)',
+                color: '#ffffff',
+                border: 'none',
+                fontWeight: '600',
+                fontSize: '13px',
+                cursor: processingAI ? 'not-allowed' : 'pointer',
+                boxShadow: '0 2px 8px rgba(99, 102, 241, 0.3)',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              <Send size={14} />
+              {processingAI ? "Running AI Pipeline..." : "⚡ Run AI Pipeline (All)"}
+            </button>
 
             <span>
               {filteredThreads.length}{" "}

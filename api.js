@@ -1,6 +1,4 @@
-import mockThreads from "../shared/mock-data/threads.json";
-
-const API_BASE_URL = "";
+const API_BASE_URL = "http://localhost:8000";
 
 /*
   Convert the teammates' shared schema into the
@@ -71,20 +69,18 @@ export async function getThreads() {
 
     const data = await response.json();
 
-    /*
-      Backend should return an array of threads.
-    */
     if (!Array.isArray(data)) {
       throw new Error("Invalid threads response");
     }
 
     return data.map(normalizeThread);
-  } catch  {
+  } catch (err) {
     console.log(
-      "Backend unavailable — using teammates' mock data."
+      "Backend unavailable — using empty thread list.",
+      err
     );
 
-    return mockThreads.map(normalizeThread);
+    return [];
   }
 }
 
@@ -104,17 +100,46 @@ export async function getThread(id) {
     const data = await response.json();
 
     return normalizeThread(data);
-  } catch  {
+  } catch (err) {
     console.log(
-      "Backend unavailable — using teammates' mock data."
+      "Backend unavailable — could not fetch thread.",
+      err
     );
 
-    const thread = mockThreads.find(
-      (thread) => thread.thread_id === id
-    );
-
-    return thread
-      ? normalizeThread(thread)
-      : null;
+    return null;
   }
+}
+
+/*
+  POST /threads/:id/process — run AI pipeline on one thread
+*/
+export async function processThread(id) {
+  const response = await fetch(
+    `${API_BASE_URL}/threads/${id}/process`,
+    { method: "POST" }
+  );
+
+  if (!response.ok) {
+    throw new Error(`Failed to process thread ${id}`);
+  }
+
+  const data = await response.json();
+  return normalizeThread(data);
+}
+
+/*
+  POST /threads/process-all — run AI pipeline on all threads
+*/
+export async function processAll() {
+  const response = await fetch(
+    `${API_BASE_URL}/threads/process-all`,
+    { method: "POST" }
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to process all threads");
+  }
+
+  const data = await response.json();
+  return data.map(normalizeThread);
 }

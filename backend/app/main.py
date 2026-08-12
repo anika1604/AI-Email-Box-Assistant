@@ -1,13 +1,30 @@
 from __future__ import annotations
 
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+# Load .env from the backend directory (picks up OPENAI_API_KEY etc.)
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+
+import sys
+
+# Add repo root to sys.path so sibling directories (tasks, summarization, ingestion) are importable
+_repo_root = Path(__file__).resolve().parent.parent.parent
+if str(_repo_root) not in sys.path:
+    sys.path.insert(0, str(_repo_root))
+if str(_repo_root / "tasks") not in sys.path:
+    sys.path.insert(0, str(_repo_root / "tasks"))
+
 from app.config import get_settings
 from app.routers import threads
+from app.routers import ai_router
+from app.routers import security_router
 
 
 # ---------------------------------------------------------------------------
@@ -55,8 +72,10 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
-    # ── Routers ───────────────────────────────────────────────────────────────
+    # -- Routers ---------------------------------------------------------------
     app.include_router(threads.router)
+    app.include_router(ai_router.router)
+    app.include_router(security_router.router)
 
     # ── Health / root ─────────────────────────────────────────────────────────
     @app.get("/", tags=["health"], summary="Health check")

@@ -1,0 +1,177 @@
+[
+  {
+    "thread_id": "thread_001",
+    "subject": "Q3 Budget Approval \u2014 Action Required by Friday",
+    "participants": [
+      "cfo@acmecorp.com",
+      "alice@acmecorp.com",
+      "bob@acmecorp.com"
+    ],
+    "messages": [
+      {
+        "from": "cfo@acmecorp.com",
+        "date": "2026-08-10T09:00:00Z",
+        "body": "Hi team,\n\nWe need final sign-off on the Q3 budget proposal before the board meeting on Friday Aug 15. Alice, can you consolidate the department forecasts and send them to me by Thursday EOD? Bob, please make sure the engineering headcount numbers are updated.\n\nThis is high priority \u2014 the board will not wait.\n\nRegards,\nSarah (CFO)"
+      },
+      {
+        "from": "alice@acmecorp.com",
+        "date": "2026-08-10T10:30:00Z",
+        "body": "Understood, Sarah. I'll have the consolidated forecast ready by Thursday 5 PM. Bob, can you send me the updated headcount spreadsheet by Wednesday noon?\n\nAlice"
+      },
+      {
+        "from": "bob@acmecorp.com",
+        "date": "2026-08-10T11:15:00Z",
+        "body": "On it. I'll get the headcount numbers to Alice by Wednesday noon. I'll also double-check the contractor line items.\n\nBob"
+      }
+    ],
+    "summary": null,
+    "importance": null,
+    "importance_reason": null,
+    "tasks": [],
+    "draft_reply": null
+  },
+  {
+    "thread_id": "thread_002",
+    "subject": "Team lunch this week \u2014 any preferences?",
+    "participants": [
+      "manager@acmecorp.com",
+      "dev1@acmecorp.com",
+      "dev2@acmecorp.com",
+      "dev3@acmecorp.com"
+    ],
+    "messages": [
+      {
+        "from": "manager@acmecorp.com",
+        "date": "2026-08-11T08:00:00Z",
+        "body": "Hey everyone,\n\nThinking of doing a team lunch on Thursday. Any cuisine preferences or dietary restrictions I should know about?\n\nAlso, should we do 12:30 or 1 PM?\n\nCheers,\nMike"
+      },
+      {
+        "from": "dev1@acmecorp.com",
+        "date": "2026-08-11T08:45:00Z",
+        "body": "Either time works for me! I'm vegetarian so that would be great to keep in mind. Thai or Indian would be awesome."
+      },
+      {
+        "from": "dev2@acmecorp.com",
+        "date": "2026-08-11T09:10:00Z",
+        "body": "12:30 works better for me. No restrictions. +1 for Thai!"
+      },
+      {
+        "from": "dev3@acmecorp.com",
+        "date": "2026-08-11T09:30:00Z",
+        "body": "Happy with whatever. 1 PM is slightly better for me but I can do 12:30."
+      }
+    ],
+    "summary": null,
+    "importance": null,
+    "importance_reason": null,
+    "tasks": [],
+    "draft_reply": null
+  },
+  {
+    "thread_id": "thread_003",
+    "subject": "Production incident: API latency spike \u2014 post-mortem needed",
+    "participants": [
+      "oncall@acmecorp.com",
+      "engineering-lead@acmecorp.com",
+      "platform@acmecorp.com"
+    ],
+    "messages": [
+      {
+        "from": "oncall@acmecorp.com",
+        "date": "2026-08-11T23:14:00Z",
+        "body": "INCIDENT ALERT \u2014 P1\n\nWe are seeing a 10x latency spike on the /payments API starting at 23:05 UTC. Error rate is at 12%. I've paged the platform team. Currently investigating DB connection pool exhaustion as the root cause.\n\nWill update every 30 mins."
+      },
+      {
+        "from": "platform@acmecorp.com",
+        "date": "2026-08-11T23:45:00Z",
+        "body": "Confirmed root cause: a deploy at 22:58 UTC introduced a missing DB index on the transactions table. We've applied a hotfix and are monitoring. Latency returning to normal. Error rate down to 1.2%.\n\nFull mitigation expected by 00:15 UTC."
+      },
+      {
+        "from": "engineering-lead@acmecorp.com",
+        "date": "2026-08-12T00:20:00Z",
+        "body": "Good work on the fast turnaround. We need a post-mortem doc drafted by EOD tomorrow and a plan to add automated index validation to our deploy checklist. Also please update the status page \u2014 it still shows 'Investigating'.\n\nLet's schedule a 30-min sync for Thursday to walk through findings.\n\nThanks"
+      }
+    ],
+    "summary": null,
+    "importance": null,
+    "importance_reason": null,
+    "tasks": [],
+    "draft_reply": null
+  },
+  {
+    "thread_id": "thread_004",
+    "subject": "Partnership proposal: joint webinar with DataFlow Inc.",
+    "participants": [
+      "partnerships@acmecorp.com",
+      "marketing@acmecorp.com",
+      "legal@acmecorp.com"
+    ],
+    "messages": [
+      {
+        "from": "partnerships@acmecorp.com",
+        "date": "2026-08-09T14:00:00Z",
+        "body": "Hi team,\n\nDataFlow Inc. has reached out about co-hosting a webinar in September on 'AI in enterprise data workflows.' They have ~15k subscribers on their mailing list. It would be a great opportunity for brand visibility.\n\nI'd like marketing's input on messaging and need legal to review their standard co-marketing agreement before we commit. Can we aim to respond to DataFlow by Aug 18?\n\nAttaching their proposal doc.\n\nBest,\nJordan"
+      },
+      {
+        "from": "marketing@acmecorp.com",
+        "date": "2026-08-10T09:30:00Z",
+        "body": "This sounds promising! A September webinar aligns well with our Q3 pipeline push. I can put together talking points and a speaker brief by next Tuesday (Aug 13). What's the proposed format \u2014 panel or single-speaker?"
+      },
+      {
+        "from": "legal@acmecorp.com",
+        "date": "2026-08-10T11:00:00Z",
+        "body": "I'll review the co-marketing agreement. Expect a redline back by Aug 15. Key areas to check: IP ownership of webinar content, data sharing clauses, and cancellation terms.\n\nIf there are any non-standard clauses I'll flag them separately."
+      }
+    ],
+    "summary": null,
+    "importance": null,
+    "importance_reason": null,
+    "tasks": [],
+    "draft_reply": null
+  },
+  {
+    "thread_id": "thread_005",
+    "subject": "Monthly newsletter draft \u2014 feedback needed",
+    "participants": [
+      "content@acmecorp.com",
+      "alice@acmecorp.com"
+    ],
+    "messages": [
+      {
+        "from": "content@acmecorp.com",
+        "date": "2026-08-11T13:00:00Z",
+        "body": "Hi Alice,\n\nAttaching the draft for this month's customer newsletter. We're covering the new dashboard feature, the upcoming maintenance window, and a customer success story from Globex Corp.\n\nCould you review and send back edits by Wednesday EOD? We want to send it Thursday morning.\n\nThanks,\nSam"
+      },
+      {
+        "from": "alice@acmecorp.com",
+        "date": "2026-08-11T15:00:00Z",
+        "body": "Got it, Sam. I'll review it by Wednesday EOD. Quick note \u2014 the Globex story should mention their 40% efficiency gain, which we discussed with their CS team last week. Make sure that stat is in there!\n\nAlice"
+      }
+    ],
+    "summary": null,
+    "importance": null,
+    "importance_reason": null,
+    "tasks": [],
+    "draft_reply": null
+  },
+  {
+    "thread_id": "thread_006",
+    "subject": "URGENT: Payroll & Account Setup Security Information",
+    "participants": [
+      "hr@acmecorp.com",
+      "newhire@acmecorp.com"
+    ],
+    "messages": [
+      {
+        "from": "hr@acmecorp.com",
+        "date": "2026-08-12T09:00:00Z",
+        "body": "Hi, please confirm your tax SSN (123-45-6789) and direct deposit card number 4111-1111-1111-1111 by August 14th.\nOur corporate office is located at 123 Main Street, Suite 400.\nCall security hotline (555) 019-2834 if you suspect any fraud. Do not share api secret sk-sec1234567890abcdef123456."
+      }
+    ],
+    "summary": null,
+    "importance": null,
+    "importance_reason": null,
+    "tasks": [],
+    "draft_reply": null
+  }
+]
