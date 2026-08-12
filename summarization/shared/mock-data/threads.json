@@ -1,0 +1,60 @@
+{
+  "threads": [
+    {
+      "thread_id": "t001",
+      "subject": "Q3 Budget Approval Needed by Friday",
+      "participants": ["priya.sharma@acmecorp.com", "you@acmecorp.com"],
+      "messages": [
+        {
+          "from": "Priya Sharma <priya.sharma@acmecorp.com>",
+          "date": "2026-08-11T14:32:00Z",
+          "body": "Hi, can you review and sign off on the attached Q3 budget by EOD Friday? Finance is closing the books and we can't proceed without your approval. Let me know if you have questions."
+        }
+      ],
+      "summary": null,
+      "importance": null,
+      "importance_reason": null,
+      "tasks": [],
+      "draft_reply": null
+    },
+    {
+      "thread_id": "t002",
+      "subject": "Newsletter: 5 productivity tips for remote teams",
+      "participants": ["newsletter@productivityhub.com", "you@acmecorp.com"],
+      "messages": [
+        {
+          "from": "newsletter@productivityhub.com",
+          "date": "2026-08-10T09:00:00Z",
+          "body": "This week: async standups, deep work blocks, and more. Read the full article on our blog."
+        }
+      ],
+      "summary": null,
+      "importance": null,
+      "importance_reason": null,
+      "tasks": [],
+      "draft_reply": null
+    },
+    {
+      "thread_id": "t003",
+      "subject": "Re: Client demo rescheduled to Monday 10am",
+      "participants": ["raj.mehta@clientco.com", "you@acmecorp.com", "sara.lee@acmecorp.com"],
+      "messages": [
+        {
+          "from": "Raj Mehta <raj.mehta@clientco.com>",
+          "date": "2026-08-11T10:00:00Z",
+          "body": "We need to push the demo to Monday 10am IST due to a conflict on our end. Can you confirm this works and send an updated calendar invite?"
+        },
+        {
+          "from": "Sara Lee <sara.lee@acmecorp.com>",
+          "date": "2026-08-11T18:05:00Z",
+          "body": "Works on my end, sending the invite now. Please also share the updated deck by Sunday night so we have time to review."
+        }
+      ],
+      "summary": null,
+      "importance": null,
+      "importance_reason": null,
+      "tasks": [],
+      "draft_reply": null
+    }
+  ]
+}
