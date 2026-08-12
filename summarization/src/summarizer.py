@@ -16,7 +16,7 @@ passed in - callers (main.py, or later the backend service) own I/O.
 """
 import json
 import os
-
+import re
 from dotenv import load_dotenv
 from openai import OpenAI
 
@@ -48,12 +48,24 @@ def _thread_to_text(thread: dict) -> str:
     """Flatten a thread object into plain text for prompting."""
     lines = [f"Subject: {thread.get('subject', 'N/A')}"]
     for msg in thread.get("messages", []):
-        sender = msg.get("sender", "Unknown")
-        timestamp = msg.get("timestamp", "")
-        body = msg.get("body") or msg.get("snippet") or ""
-        lines.append(f"\nFrom: {sender} ({timestamp})")
+        sender = msg.get("from", "Unknown")
+        date = msg.get("date", "")
+        body = msg.get("body", "")
+        lines.append(f"\nFrom: {sender} ({date})")
         lines.append(body)
     return "\n".join(lines)
+
+
+def _extract_email(from_field: str) -> str:
+    """
+    The 'from' field may be a bare email ('a@b.com') or a display-name
+    form ('Priya Sharma <priya@acmecorp.com>'). Pull out just the email
+    so check_sender_domain gets a clean address either way.
+    """
+    if not from_field:
+        return ""
+    match = re.search(r"[\w.+-]+@[\w-]+\.[\w.-]+", from_field)
+    return match.group(0) if match else from_field.strip()
 
 
 # ---------------------------------------------------------------------------
@@ -234,6 +246,7 @@ def score_importance(thread: dict, return_debug: bool = False):
     thread_text = _thread_to_text(thread)
     messages = thread.get("messages", [])
     last_message = messages[-1] if messages else {}
+    last_sender_email = _extract_email(last_message.get("from", ""))
 
     system_prompt = (
         "You score email thread importance for a busy professional's inbox. "
@@ -254,7 +267,7 @@ def score_importance(thread: dict, return_debug: bool = False):
             "role": "user",
             "content": (
                 f"{thread_text}\n\n"
-                f"[Most recent sender email: {last_message.get('sender_email', 'unknown')}]"
+                f"[Most recent sender email: {last_sender_email or 'unknown'}]"
             ),
         },
     ]
