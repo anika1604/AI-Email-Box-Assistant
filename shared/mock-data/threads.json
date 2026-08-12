@@ -1,0 +1,85 @@
+[
+  {
+    "thread_id": "thread-001",
+    "subject": "Project Aurora – Kickoff & Action Items",
+    "participants": [
+      "priya.sharma@company.com",
+      "alex.chen@company.com",
+      "jordan.lee@company.com",
+      "sam.patel@company.com"
+    ],
+    "messages": [
+      {
+        "from": "priya.sharma@company.com",
+        "date": "2026-08-10T09:15:00Z",
+        "body": "Hi team,\n\nGreat kickoff meeting today! Here's a recap of what we discussed and the action items:\n\n1. Alex – please finalize the technical architecture document and share it with the team by August 15th.\n2. Jordan – we need the competitor analysis report completed before our next sync. Can you have it ready by end of day August 14th?\n3. Sam – please set up the CI/CD pipeline for the new repo. No hard deadline, but sooner is better.\n4. Everyone – review the product requirements doc (linked in Confluence) and add comments by August 13th.\n\nOur next sync is scheduled for August 17th at 2 PM. Let me know if you have any questions.\n\nBest,\nPriya"
+      },
+      {
+        "from": "alex.chen@company.com",
+        "date": "2026-08-10T10:02:00Z",
+        "body": "Thanks Priya! I'll have the architecture doc ready by the 15th. Quick question – should I include the infrastructure cost estimates in the same document, or keep that separate?\n\nAlso, Sam – happy to pair with you on the CI/CD setup if you need a hand.\n\n– Alex"
+      },
+      {
+        "from": "sam.patel@company.com",
+        "date": "2026-08-10T10:30:00Z",
+        "body": "Thanks Alex, I might take you up on that! I'll start on the pipeline config tomorrow and loop you in if I hit any blockers.\n\nPriya – will review the PRD tonight.\n\n– Sam"
+      }
+    ],
+    "summary": null,
+    "importance": null,
+    "importance_reason": null,
+    "tasks": [],
+    "draft_reply": null
+  },
+  {
+    "thread_id": "thread-002",
+    "subject": "Re: Q3 Budget Review – Follow-up",
+    "participants": [
+      "maria.gonzalez@company.com",
+      "david.kim@company.com",
+      "priya.sharma@company.com"
+    ],
+    "messages": [
+      {
+        "from": "maria.gonzalez@company.com",
+        "date": "2026-08-11T14:00:00Z",
+        "body": "Hi David and Priya,\n\nFollowing up on our budget review meeting this morning. The finance team needs the revised Q3 projections submitted into the planning tool by August 16th at 5 PM sharp – no extensions this quarter.\n\nDavid, can you pull the updated headcount numbers from HR and send them to me by August 13th? I'll consolidate everything and submit.\n\nPriya, please confirm your team's cloud infrastructure spend for July so I can reconcile the actuals.\n\nThanks,\nMaria"
+      },
+      {
+        "from": "david.kim@company.com",
+        "date": "2026-08-11T15:20:00Z",
+        "body": "Maria,\n\nWill do – I'll have the headcount numbers to you by EOD Wednesday the 13th. Just waiting on one confirmation from the London office.\n\nPriya, I also need your team's contractor hours for July if you have them handy.\n\nThanks,\nDavid"
+      }
+    ],
+    "summary": null,
+    "importance": null,
+    "importance_reason": null,
+    "tasks": [],
+    "draft_reply": null
+  },
+  {
+    "thread_id": "thread-003",
+    "subject": "FYI: New Office Snack Selections",
+    "participants": [
+      "office.admin@company.com",
+      "all-staff@company.com"
+    ],
+    "messages": [
+      {
+        "from": "office.admin@company.com",
+        "date": "2026-08-11T08:00:00Z",
+        "body": "Hi everyone,\n\nJust a heads-up that we've refreshed the snack selection in the kitchen! Based on last month's survey, we've added:\n\n- Dark chocolate almonds\n- Sparkling water (lime & grapefruit)\n- Veggie chips\n- Protein bars (peanut butter & chocolate)\n\nWe've also removed the items that got the fewest votes. If you have any suggestions for next month's rotation, drop them in the #office-snacks Slack channel.\n\nEnjoy!\n– Office Admin Team"
+      },
+      {
+        "from": "office.admin@company.com",
+        "date": "2026-08-11T12:30:00Z",
+        "body": "Quick update – the sparkling water delivery is delayed until tomorrow morning. Everything else is already stocked. Sorry for the inconvenience!"
+      }
+    ],
+    "summary": null,
+    "importance": null,
+    "importance_reason": null,
+    "tasks": [],
+    "draft_reply": null
+  }
+]
