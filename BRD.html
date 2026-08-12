@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Email Assistant — BRD & Architecture</title>
+<style>
+  body { font-family: -apple-system, Arial, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; color: #222; line-height: 1.6; }
+  h1 { font-size: 26px; border-bottom: 2px solid #333; padding-bottom: 8px; }
+  h2 { font-size: 19px; margin-top: 40px; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+  h3 { font-size: 15px; margin-top: 20px; }
+  .meta { color: #666; font-size: 14px; margin-bottom: 20px; }
+  ul { margin: 6px 0; }
+  .figure { text-align: center; margin: 20px 0; border: 1px solid #ddd; border-radius: 8px; padding: 12px; background: #fafafa; }
+  .figure svg { max-width: 100%; height: auto; }
+  .figure-caption { font-size: 13px; color: #666; margin-top: 8px; }
+  .section { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<h1>AI Email Assistant — Project Overview</h1>
+
+
+<h2>1. Business Requirements (BRD)</h2>
+
+<h3>Problem</h3>
+<p>Inboxes bury important asks, deadlines, and required replies inside long threads. Users spend time re-reading threads to figure out what matters, what's owed, and how to respond — this tool does that triage automatically.</p>
+
+<h3>Users</h3>
+<ul>
+<li><strong>Primary:</strong> Individual knowledge worker/professional with a busy Gmail inbox who wants a faster daily triage pass.</li>
+<li><strong>Secondary (demo judges):</strong> Evaluators assessing whether the tool meaningfully reduces inbox overhead in a live demo.</li>
+</ul>
+
+<h3>In scope (this build)</h3>
+<ul>
+<li>Read-only Gmail OAuth connection and fetch of recent threads</li>
+<li>Per-thread AI summary (2-3 sentences)</li>
+<li>Per-thread importance classification (high/medium/low) with a reason</li>
+<li>Task/deadline extraction per thread</li>
+<li>Draft reply generation per thread, user-editable</li>
+<li>Dashboard: inbox list sorted by importance, thread detail view, copy/send draft</li>
+<li>Caching so repeat views don't re-run the LLM pipeline</li>
+<li>Basic resilience: graceful fallback if a thread's AI output fails, no white-screens, no raw 500s</li>
+<li>Handle LLM and Gmail API rate limits (backoff/retry, queuing) — the most common failure point for parallel asynchronous architectures</li>
+</ul>
+
+<h3>Out of scope (this build)</h3>
+<ul>
+<li>Multi-account or multi-provider (Outlook, IMAP) support</li>
+<li>Actually sending email on the user's behalf (copy-to-clipboard / open-in-Gmail only, unless time allows)</li>
+<li>Long-term storage beyond the demo session / mock data persistence</li>
+<li>User accounts, multi-tenant auth beyond the single connected Gmail user</li>
+<li>Mobile app; this is a web dashboard only</li>
+<li>Search, filtering beyond importance sort, or notification features</li>
+</ul>
+
+<h3>Assumptions</h3>
+<ul>
+<li>One Gmail account connected per demo session; no multi-user auth needed</li>
+<li>LLM calls (summarize, score, extract, draft) go through a single shared provider/API key</li>
+<li>Team develops against a shared mock JSON dataset (~15 emails) until live Gmail data is wired in (Phase 2)</li>
+<li>Demo environment is a single deployed instance (Render/Railway/Vercel), not scaled infra</li>
+<li>Draft-reply generation is the first feature cut if the team falls behind schedule</li>
+</ul>
+
+<h2>2. High-Level Architecture (HLD)</h2>
+<div class="figure">
+<svg width="680" height="420" viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+<rect width="680" height="420" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#333" stroke-width="1.5"/></marker></defs>
+
+<rect x="40" y="40" width="160" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+<text x="120" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#0C447C">P1 . Auth + ingestion</text>
+<text x="120" y="80" text-anchor="middle" font-size="11" fill="#185FA5">Gmail OAuth, fetch/thread</text>
+
+<rect x="260" y="40" width="160" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="340" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#3C3489">P2 . Summary + importance</text>
+<text x="340" y="80" text-anchor="middle" font-size="11" fill="#534AB7">LLM scoring</text>
+
+<rect x="480" y="40" width="160" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="560" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#3C3489">P3 . Tasks + draft reply</text>
+<text x="560" y="80" text-anchor="middle" font-size="11" fill="#534AB7">Structured extraction</text>
+
+<line x1="200" y1="68" x2="258" y2="68" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="420" y1="68" x2="478" y2="68" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<rect x="40" y="160" width="600" height="90" rx="14" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+<text x="60" y="182" font-size="14" font-weight="bold" fill="#712B13">P5 . Backend API + infra</text>
+<text x="60" y="200" font-size="11" fill="#993C1D">Glues workstreams, DB, deploy, caching, job queue</text>
+
+<rect x="60" y="212" width="150" height="26" rx="6" fill="#ffffff" stroke="#999" stroke-width="1"/>
+<text x="135" y="229" text-anchor="middle" font-size="11">GET /threads</text>
+<rect x="230" y="212" width="150" height="26" rx="6" fill="#ffffff" stroke="#999" stroke-width="1"/>
+<text x="305" y="229" text-anchor="middle" font-size="11">GET /threads/:id</text>
+<rect x="400" y="212" width="200" height="26" rx="6" fill="#ffffff" stroke="#999" stroke-width="1"/>
+<text x="500" y="229" text-anchor="middle" font-size="11">POST /threads/:id/draft</text>
+
+<line x1="120" y1="96" x2="150" y2="158" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="340" y1="96" x2="340" y2="158" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="560" y1="96" x2="530" y2="158" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<rect x="180" y="300" width="320" height="70" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="340" y="322" text-anchor="middle" font-size="14" font-weight="bold" fill="#085041">P4 . Frontend dashboard</text>
+<text x="340" y="340" text-anchor="middle" font-size="11" fill="#0F6E56">Inbox list, thread view, edit-and-send</text>
+<text x="340" y="356" text-anchor="middle" font-size="11" fill="#0F6E56">React (Vite)</text>
+
+<line x1="340" y1="250" x2="340" y2="298" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
+
+<div class="figure-caption">P1/P2/P3 workstreams feed P5's backend API, which serves the P4 frontend dashboard.</div>
+</div>
+
+<h2>3. Data Model (ERD)</h2>
+<div class="figure">
+<svg width="700" height="440" viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+<rect width="700" height="440" fill="#ffffff"/>
+<defs><marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.2"/></marker></defs>
+
+<!-- USER -->
+<rect x="30" y="30" width="150" height="90" rx="8" fill="#E6F1FB" stroke="#185FA5"/>
+<rect x="30" y="30" width="150" height="24" fill="#B5D4F4" stroke="#185FA5"/>
+<text x="105" y="46" text-anchor="middle" font-size="12" font-weight="bold" fill="#0C447C">USER</text>
+<text x="40" y="70" font-size="10">user_id (PK)</text>
+<text x="40" y="86" font-size="10">email</text>
+
+<!-- THREAD -->
+<rect x="280" y="20" width="180" height="130" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+<rect x="280" y="20" width="180" height="24" fill="#CECBF6" stroke="#534AB7"/>
+<text x="370" y="36" text-anchor="middle" font-size="12" font-weight="bold" fill="#3C3489">THREAD</text>
+<text x="290" y="60" font-size="10">thread_id (PK)</text>
+<text x="290" y="76" font-size="10">user_id (FK)</text>
+<text x="290" y="92" font-size="10">subject</text>
+<text x="290" y="108" font-size="10">summary</text>
+<text x="290" y="124" font-size="10">importance, reason</text>
+
+<!-- MESSAGE -->
+<rect x="530" y="20" width="150" height="80" rx="8" fill="#FAECE7" stroke="#993C1D"/>
+<rect x="530" y="20" width="150" height="24" fill="#F5C4B3" stroke="#993C1D"/>
+<text x="605" y="36" text-anchor="middle" font-size="12" font-weight="bold" fill="#712B13">MESSAGE</text>
+<text x="540" y="60" font-size="10">message_id (PK)</text>
+<text x="540" y="76" font-size="10">thread_id (FK)</text>
+<text x="540" y="92" font-size="10">from, date, body</text>
+
+<!-- TASK -->
+<rect x="280" y="200" width="180" height="80" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+<rect x="280" y="200" width="180" height="24" fill="#9FE1CB" stroke="#0F6E56"/>
+<text x="370" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="#085041">TASK</text>
+<text x="290" y="240" font-size="10">task_id (PK)</text>
+<text x="290" y="256" font-size="10">thread_id (FK)</text>
+<text x="290" y="272" font-size="10">description, deadline</text>
+
+<!-- DRAFT -->
+<rect x="530" y="200" width="150" height="80" rx="8" fill="#FBEAF0" stroke="#993556"/>
+<rect x="530" y="200" width="150" height="24" fill="#F4C0D1" stroke="#993556"/>
+<text x="605" y="216" text-anchor="middle" font-size="12" font-weight="bold" fill="#72243E">DRAFT</text>
+<text x="540" y="240" font-size="10">draft_id (PK)</text>
+<text x="540" y="256" font-size="10">thread_id (FK)</text>
+<text x="540" y="272" font-size="10">content, status</text>
+
+<!-- relationships -->
+<line x1="180" y1="75" x2="278" y2="75" stroke="#555" stroke-width="1.2" marker-end="url(#arrow2)"/>
+<text x="215" y="68" font-size="9" fill="#555">1..N owns</text>
+
+<line x1="460" y1="60" x2="528" y2="60" stroke="#555" stroke-width="1.2" marker-end="url(#arrow2)"/>
+<text x="470" y="53" font-size="9" fill="#555">1..N contains</text>
+
+<line x1="370" y1="150" x2="370" y2="198" stroke="#555" stroke-width="1.2" marker-end="url(#arrow2)"/>
+<text x="378" y="176" font-size="9" fill="#555">1..N yields</text>
+
+<line x1="460" y1="240" x2="528" y2="240" stroke="#555" stroke-width="1.2" marker-end="url(#arrow2)"/>
+<text x="465" y="233" font-size="9" fill="#555">1..1 has</text>
+</svg>
+
+<div class="figure-caption">Shared JSON thread contract expressed as User &rarr; Thread &rarr; {Message, Task, Draft} entities.</div>
+</div>
+
+</body>
+</html>
