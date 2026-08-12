@@ -44,12 +44,21 @@ def main():
         print(f"Thread ID:  {thread.get('thread_id')}")
         print(f"Subject:    {thread.get('subject')}")
 
-        summary = summarize_thread(thread)
-        importance = score_importance(thread)
+        # return_debug=True surfaces the agentic trail (self-critique
+        # corrections, tool calls) — great for demoing to judges.
+        summary_debug = summarize_thread(thread, return_debug=True)
+        importance = score_importance(thread, return_debug=True)
 
-        print(f"\nSummary:    {summary}")
-        print(f"Importance: {importance['importance'].upper()}")
+        print(f"\nSummary:    {summary_debug['summary']}")
+        if summary_debug["was_corrected"]:
+            print(f"  [self-critique corrected this summary — issues found: {summary_debug['issues_found']}]")
+
+        print(f"\nImportance: {importance['importance'].upper()}")
         print(f"Reason:     {importance['reason']}")
+        if importance.get("tool_calls"):
+            print("  Tool calls made by the agent:")
+            for call in importance["tool_calls"]:
+                print(f"    - {call['tool']}({call['args']}) -> {call['result']}")
         print()
 
     print("=" * 70)
