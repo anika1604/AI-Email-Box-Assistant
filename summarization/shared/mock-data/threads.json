@@ -1,0 +1,68 @@
+{
+  "threads": [
+    {
+      "thread_id": "t001",
+      "subject": "Q3 Budget Approval Needed by Friday",
+      "participants": ["priya.sharma@acmecorp.com", "you@acmecorp.com"],
+      "last_updated": "2026-08-11T14:32:00Z",
+      "messages": [
+        {
+          "message_id": "m001",
+          "sender": "Priya Sharma",
+          "sender_email": "priya.sharma@acmecorp.com",
+          "recipients": ["you@acmecorp.com"],
+          "timestamp": "2026-08-11T14:32:00Z",
+          "subject": "Q3 Budget Approval Needed by Friday",
+          "body": "Hi, can you review and sign off on the attached Q3 budget by EOD Friday? Finance is closing the books and we can't proceed without your approval. Let me know if you have questions.",
+          "snippet": "Can you review and sign off on the attached Q3 budget by EOD Friday?"
+        }
+      ]
+    },
+    {
+      "thread_id": "t002",
+      "subject": "Newsletter: 5 productivity tips for remote teams",
+      "participants": ["newsletter@productivityhub.com", "you@acmecorp.com"],
+      "last_updated": "2026-08-10T09:00:00Z",
+      "messages": [
+        {
+          "message_id": "m002",
+          "sender": "Productivity Hub",
+          "sender_email": "newsletter@productivityhub.com",
+          "recipients": ["you@acmecorp.com"],
+          "timestamp": "2026-08-10T09:00:00Z",
+          "subject": "5 productivity tips for remote teams",
+          "body": "This week: async standups, deep work blocks, and more. Read the full article on our blog.",
+          "snippet": "This week: async standups, deep work blocks, and more."
+        }
+      ]
+    },
+    {
+      "thread_id": "t003",
+      "subject": "Re: Client demo rescheduled to Monday 10am",
+      "participants": ["raj.mehta@clientco.com", "you@acmecorp.com", "sara.lee@acmecorp.com"],
+      "last_updated": "2026-08-11T18:05:00Z",
+      "messages": [
+        {
+          "message_id": "m003",
+          "sender": "Raj Mehta",
+          "sender_email": "raj.mehta@clientco.com",
+          "recipients": ["you@acmecorp.com", "sara.lee@acmecorp.com"],
+          "timestamp": "2026-08-11T10:00:00Z",
+          "subject": "Client demo rescheduled to Monday 10am",
+          "body": "We need to push the demo to Monday 10am IST due to a conflict on our end. Can you confirm this works and send an updated calendar invite?",
+          "snippet": "We need to push the demo to Monday 10am IST due to a conflict."
+        },
+        {
+          "message_id": "m004",
+          "sender": "Sara Lee",
+          "sender_email": "sara.lee@acmecorp.com",
+          "recipients": ["raj.mehta@clientco.com", "you@acmecorp.com"],
+          "timestamp": "2026-08-11T18:05:00Z",
+          "subject": "Re: Client demo rescheduled to Monday 10am",
+          "body": "Works on my end, sending the invite now. Please also share the updated deck by Sunday night so we have time to review.",
+          "snippet": "Works on my end, sending the invite now."
+        }
+      ]
+    }
+  ]
+}
